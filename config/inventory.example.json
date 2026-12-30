@@ -1,0 +1,15 @@
+{
+  "githubRoot": "",
+  "store": "Local stack",
+  "excludeRepos": [],
+  "apps": [],
+  "thirdParty": [],
+  "selectedRepos": [],
+  "platforms": [],
+  "shopifyComponents": [
+    "Admin",
+    "Checkout",
+    "Storefront",
+    "API & Mobile"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "shopify-guard",
+  "version": "0.1.0",
+  "description": "Local security & ops dashboard for Shopify app developers — SDK advisories, reachable CVEs, API sunsets, hosting status, and third-party app risks.",
+  "license": "MIT",
+  "author": {
+    "name": "Yvan Sevic",
+    "url": "https://github.com/yvan-sevic"
+  },
+  "homepage": "https://github.com/yvan-sevic/shopify-guard#readme",
+  "bugs": {
+    "url": "https://github.com/yvan-sevic/shopify-guard/issues"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yvan-sevic/shopify-guard.git"
+  },
+  "keywords": [
+    "shopify",
+    "security",
+    "dashboard",
+    "advisories",
+    "cve",
+    "shopify-app"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "scan": "node src/scan-cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

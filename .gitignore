@@ -1,0 +1,6 @@
+node_modules/
+.cache/
+data/
+config/inventory.json
+*.log
+.DS_Store

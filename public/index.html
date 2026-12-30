@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>shopify-guard</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("shopify-guard-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles.css?v=83" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
+              <path d="M9.5 12.2l1.8 1.8 3.6-3.8" />
+            </svg>
+          </span>
+          <div class="brand-meta">
+            <strong>shopify-guard</strong>
+            <p class="muted" id="store-name">Local stack</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <label class="side-search">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <span class="sr">Search</span>
+            <input id="side-search" type="search" placeholder="Filter or jump…" autocomplete="off" />
+            <kbd class="kbd">/</kbd>
+          </label>
+          <div class="quick-results" id="quick-results" hidden role="listbox" aria-label="Quick jump results"></div>
+        </div>
+
+        <nav class="side-nav" aria-label="Dashboard">
+          <p class="nav-label">Overview</p>
+          <a href="#dashboard" data-view="dashboard">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="#feed" data-view="feed">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.2" fill="currentColor" /></svg>
+            <span>Feed</span>
+            <span class="nav-count" data-nav-count="feed" hidden></span>
+            <span class="nav-new" data-nav-new="feed" hidden></span>
+          </a>
+
+          <p class="nav-label">Your stack</p>
+          <a href="#apps/remix" data-view="apps">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></svg>
+            <span>Your apps</span>
+            <span class="nav-count" data-nav-count="apps" hidden></span>
+            <span class="nav-new" data-nav-new="apps" hidden></span>
+          </a>
+          <div class="nav-sub" aria-label="Your apps categories">
+            <a href="#apps/remix" data-view="apps" data-app-kind="remix">
+              <span>Remix / Node apps</span>
+              <span class="nav-count" data-nav-count="apps-remix" hidden></span>
+              <span class="nav-new" data-nav-new="apps-remix" hidden></span>
+            </a>
+            <a href="#apps/extensions" data-view="apps" data-app-kind="extension">
+              <span>Extension apps</span>
+              <span class="nav-count" data-nav-count="apps-extension" hidden></span>
+              <span class="nav-new" data-nav-new="apps-extension" hidden></span>
+            </a>
+          </div>
+          <a href="#hits/shopify" data-view="hits">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 9v4" /><path d="M12 17h.01" /><path d="M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>
+            <span>Advisories</span>
+            <span class="nav-count" data-nav-count="hits" hidden></span>
+            <span class="nav-new" data-nav-new="hits" hidden></span>
+          </a>
+          <div class="nav-sub" aria-label="Advisories categories">
+            <a href="#hits/shopify" data-view="hits" data-hits-tab="shopify">
+              <span>Shopify apps</span>
+              <span class="nav-count" data-nav-count="hits-shopify" hidden></span>
+              <span class="nav-new" data-nav-new="hits-shopify" hidden></span>
+            </a>
+            <a href="#hits/server" data-view="hits" data-hits-tab="server">
+              <span>Proxy / server</span>
+              <span class="nav-count" data-nav-count="hits-server" hidden></span>
+              <span class="nav-new" data-nav-new="hits-server" hidden></span>
+            </a>
+          </div>
+          <a href="#breached" data-view="breached">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>
+            <span>Breached</span>
+            <span class="nav-count" data-nav-count="breached" hidden></span>
+            <span class="nav-new" data-nav-new="breached" hidden></span>
+          </a>
+
+          <p class="nav-label">Store</p>
+          <a href="#third-party" data-view="third-party">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+            <span>Third-party</span>
+            <span class="nav-count alert" data-nav-count="third-party" hidden></span>
+            <span class="nav-new" data-nav-new="third-party" hidden></span>
+          </a>
+          <a href="#act-now" data-view="act-now">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            <span>Act now</span>
+            <span class="nav-count" data-nav-count="act-now" hidden></span>
+            <span class="nav-new" data-nav-new="act-now" hidden></span>
+          </a>
+          <a href="#changelog" data-view="changelog">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h10" /></svg>
+            <span>Changelog</span>
+          </a>
+        </nav>
+
+        <div class="side-foot">
+          <div class="status-pill" id="status-pill">
+            <span class="pulse" id="status-dot"></span>
+            <span id="system-status">Checking…</span>
+          </div>
+          <p id="generated" class="muted"></p>
+          <a class="side-credit" href="https://github.com/yvan-sevic" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>@yvan-sevic</span>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <div class="workspace">
+        <header class="page-head">
+          <div class="head-left">
+            <button class="menu" id="menu" type="button" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              <span class="menu-label">Menu</span>
+            </button>
+            <div class="head-title">
+              <h1 id="page-title">Dashboard</h1>
+              <p class="page-sub" id="page-sub">Security posture across your repos, runtime, and store.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <div class="mode-toggle" id="app-mode-toggle" role="group" aria-label="App distribution filter" title="Filter Shopify deadlines, changelog, and feed by app distribution">
+              <button type="button" data-app-mode="custom" class="mode-btn active" aria-pressed="true">Custom</button>
+              <button type="button" data-app-mode="public" class="mode-btn" aria-pressed="false">Public</button>
+              <button type="button" data-app-mode="both" class="mode-btn" aria-pressed="false">Both</button>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" type="button" title="Switch between dark and day mode" aria-label="Switch to day mode">
+              <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <span id="theme-label">Day</span>
+            </button>
+            <button id="open-repos" type="button" title="Select repositories folder and which repos to scan">
+              <svg class="refresh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+              </svg>
+              <span>Repos</span>
+            </button>
+            <button id="refresh-local" type="button" title="Re-scan local repos and lockfiles without waiting on external feeds">
+              <svg class="refresh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+              <span>Local scan</span>
+            </button>
+            <button id="refresh" class="btn-primary" type="button" title="Rescan all local repos and public feeds">
+              <svg class="refresh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <path d="M21 3v6h-6" />
+              </svg>
+              <span>Refresh all</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="load-banner" id="load-banner" role="status" aria-live="polite" hidden>
+          <span class="load-spinner" aria-hidden="true"></span>
+          <div class="load-copy">
+            <strong id="load-title">Loading dashboard</strong>
+            <p class="meta" id="load-detail">Scanning local repos and public feeds.</p>
+          </div>
+          <span class="load-elapsed" id="load-elapsed">0s</span>
+        </div>
+
+        <div class="filter-bar" id="active-filter-bar" hidden>
+          <span>Filtering <strong id="filter-bar-scope">this view</strong> by <code id="filter-bar-query"></code></span>
+          <button type="button" id="clear-search" class="chip">Clear ×</button>
+        </div>
+
+        <main aria-busy="true">
+          <section class="view" id="view-dashboard" data-title="Dashboard" data-sub="Security posture across your repos, runtime, and store.">
+            <div class="kpi-strip" id="kpi-strip">
+              <div class="kpi skeleton-card" aria-hidden="true"><div class="kpi-head"><span class="skel skel-label"></span><span class="skel skel-dot"></span></div><span class="skel skel-value"></span><span class="skel skel-sub"></span></div>
+              <div class="kpi skeleton-card" aria-hidden="true"><div class="kpi-head"><span class="skel skel-label"></span><span class="skel skel-dot"></span></div><span class="skel skel-value"></span><span class="skel skel-sub"></span></div>
+              <div class="kpi skeleton-card" aria-hidden="true"><div class="kpi-head"><span class="skel skel-label"></span><span class="skel skel-dot"></span></div><span class="skel skel-value"></span><span class="skel skel-sub"></span></div>
+              <div class="kpi skeleton-card" aria-hidden="true"><div class="kpi-head"><span class="skel skel-label"></span><span class="skel skel-dot"></span></div><span class="skel skel-value"></span><span class="skel skel-sub"></span></div>
+            </div>
+
+            <article class="panel todo-panel skeleton-card" id="todo-panel" aria-hidden="true">
+              <div class="panel-head"><span class="skel skel-title"></span><span class="skel skel-meta"></span></div>
+              <div class="skel-stack">
+                <span class="skel skel-line"></span>
+                <span class="skel skel-line"></span>
+                <span class="skel skel-line short"></span>
+              </div>
+            </article>
+
+            <div class="grid-health">
+              <article class="panel skeleton-card" id="platforms-panel" aria-hidden="true">
+                <div class="panel-head"><span class="skel skel-title"></span><span class="skel skel-meta"></span></div>
+                <div class="skel-stack">
+                  <div class="skel-block"><span class="skel skel-line"></span><span class="skel skel-bars"></span></div>
+                  <div class="skel-block"><span class="skel skel-line"></span><span class="skel skel-bars"></span></div>
+                  <div class="skel-block"><span class="skel skel-line"></span><span class="skel skel-bars"></span></div>
+                  <div class="skel-block"><span class="skel skel-line"></span><span class="skel skel-bars"></span></div>
+                </div>
+              </article>
+              <article class="panel skeleton-card" id="health-trend-panel" aria-hidden="true">
+                <div class="panel-head"><span class="skel skel-title"></span><span class="skel skel-meta"></span></div>
+                <span class="skel skel-score"></span>
+                <span class="skel skel-chart"></span>
+                <div class="skel-stats">
+                  <span class="skel skel-stat"></span>
+                  <span class="skel skel-stat"></span>
+                  <span class="skel skel-stat"></span>
+                  <span class="skel skel-stat"></span>
+                </div>
+              </article>
+            </div>
+            <div class="grid-3">
+              <article class="panel skeleton-card" id="feed-panel" aria-hidden="true">
+                <div class="panel-head"><span class="skel skel-title"></span><span class="skel skel-meta"></span></div>
+                <div class="skel-stack">
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line short"></span>
+                </div>
+              </article>
+              <article class="panel skeleton-card" id="incident-panel" aria-hidden="true">
+                <div class="panel-head"><span class="skel skel-title"></span><span class="skel skel-meta"></span></div>
+                <div class="skel-stack">
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line short"></span>
+                </div>
+              </article>
+              <article class="panel skeleton-card" id="apps-panel" aria-hidden="true">
+                <div class="panel-head"><span class="skel skel-title"></span><span class="skel skel-meta"></span></div>
+                <div class="skel-stack">
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line"></span>
+                  <span class="skel skel-line short"></span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-feed" data-title="Feed" data-sub="Latest security news, advisories, and breaches across Shopify, Node.js, and your stack." hidden>
+            <div class="toolbar">
+              <div class="filters" id="feed-filters">
+                <button type="button" data-feed-filter="all" class="chip active">All</button>
+                <button type="button" data-feed-filter="breach" class="chip">Breaches</button>
+                <button type="button" data-feed-filter="shopify" class="chip">Shopify</button>
+                <button type="button" data-feed-filter="runtime" class="chip">Node &amp; Stack</button>
+                <button type="button" data-feed-filter="news" class="chip">Security news</button>
+              </div>
+            </div>
+            <div id="feed-list" class="feed">
+              <article class="feed-item skeleton-card" aria-hidden="true"><div class="skel-stack"><span class="skel skel-meta"></span><span class="skel skel-sub"></span></div><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></div></article>
+              <article class="feed-item skeleton-card" aria-hidden="true"><div class="skel-stack"><span class="skel skel-meta"></span><span class="skel skel-sub"></span></div><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></div></article>
+              <article class="feed-item skeleton-card" aria-hidden="true"><div class="skel-stack"><span class="skel skel-meta"></span><span class="skel skel-sub"></span></div><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></div></article>
+            </div>
+          </section>
+
+          <section class="view" id="view-act-now" data-title="Act now" data-sub="Unavailable App Store listings, vendor incidents, and live Shopify deadlines." hidden>
+            <div class="split">
+              <div>
+                <h2 class="lane-title">Store flags</h2>
+                <div id="act-now" class="stack">
+                  <article class="card skeleton-card" aria-hidden="true"><span class="skel skel-badge"></span><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></article>
+                  <article class="card skeleton-card" aria-hidden="true"><span class="skel skel-badge"></span><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></article>
+                </div>
+              </div>
+              <div>
+                <h2 class="lane-title">Deadlines</h2>
+                <div id="deadlines" class="stack">
+                  <article class="card skeleton-card" aria-hidden="true"><span class="skel skel-badge"></span><span class="skel skel-heading"></span><span class="skel skel-line"></span></article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-apps" data-title="Your apps" data-sub="Remix / Node apps first. Click any app to inspect packages, scopes, CVEs, and copyable fix commands." hidden>
+            <div class="toolbar">
+              <div class="filters mobile-only-subnav" id="app-subnav">
+                <a href="#apps/remix" data-app-kind="remix" class="chip active">Remix / Node</a>
+                <a href="#apps/extensions" data-app-kind="extension" class="chip">Extensions</a>
+              </div>
+              <div class="filters" id="app-severity-filters">
+                <button type="button" data-app-severity="all" class="chip active">All</button>
+                <button type="button" data-app-severity="high" class="chip">High</button>
+                <button type="button" data-app-severity="medium" class="chip">Medium</button>
+                <button type="button" data-app-severity="low" class="chip">Low</button>
+              </div>
+              <div class="filters toolbar-end">
+                <button type="button" class="chip" data-toggle-reviewed aria-pressed="false">Show reviewed</button>
+              </div>
+            </div>
+            <div id="apps" class="stack">
+              <div class="app-grid">
+                <article class="card app-card skeleton-card" aria-hidden="true">
+                  <div class="app-head"><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-sub"></span></div><div class="head-badges"><span class="skel skel-badge"></span></div></div>
+                  <div class="skel-stack"><span class="skel skel-line"></span><span class="skel skel-line short"></span></div>
+                </article>
+                <article class="card app-card skeleton-card" aria-hidden="true">
+                  <div class="app-head"><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-sub"></span></div><div class="head-badges"><span class="skel skel-badge"></span></div></div>
+                  <div class="skel-stack"><span class="skel skel-line"></span><span class="skel skel-line short"></span></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-hits" data-title="Advisories" data-sub="Shopify app advisories and Node CVEs, split from Heroku proxy and server backends." hidden>
+            <div class="toolbar">
+              <div class="filters mobile-only-subnav" id="hits-subnav">
+                <a href="#hits/shopify" data-hits-tab="shopify" class="chip active">Shopify apps</a>
+                <a href="#hits/server" data-hits-tab="server" class="chip">Proxy / server</a>
+              </div>
+              <div class="filters" id="hits-filters">
+                <button type="button" data-hits-filter="all" class="chip active">All</button>
+                <button type="button" data-hits-filter="sdk" class="chip">Shopify SDK</button>
+                <button type="button" data-hits-filter="deps" class="chip">Dependency CVEs (OSV)</button>
+              </div>
+              <div class="filters" id="hits-severity-filters">
+                <button type="button" data-hits-severity="all" class="chip active">All severities</button>
+                <button type="button" data-hits-severity="high" class="chip">High</button>
+                <button type="button" data-hits-severity="medium" class="chip">Medium</button>
+                <button type="button" data-hits-severity="low" class="chip">Low</button>
+              </div>
+              <div class="filters toolbar-end">
+                <button type="button" class="chip" data-toggle-reviewed aria-pressed="false">Show reviewed</button>
+              </div>
+            </div>
+            <div id="hits" class="stack">
+              <div class="app-grid">
+                <article class="card app-card skeleton-card" aria-hidden="true">
+                  <div class="app-head"><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-sub"></span></div><div class="head-badges"><span class="skel skel-badge"></span></div></div>
+                  <div class="skel-stack"><span class="skel skel-line"></span><span class="skel skel-line short"></span></div>
+                </article>
+                <article class="card app-card skeleton-card" aria-hidden="true">
+                  <div class="app-head"><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-sub"></span></div><div class="head-badges"><span class="skel skel-badge"></span></div></div>
+                  <div class="skel-stack"><span class="skel skel-line"></span><span class="skel skel-line short"></span></div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-breached" data-title="Breached" data-sub="Malware and CISA exploited packages matched against your lockfiles, plus Node security advisories." hidden>
+            <div class="toolbar">
+              <div class="filters" id="breach-filters">
+                <button type="button" data-breach-filter="all" class="chip active">All</button>
+                <button type="button" data-breach-filter="affected" class="chip">Affects you</button>
+              </div>
+              <div class="filters toolbar-end">
+                <button type="button" class="chip" data-toggle-reviewed aria-pressed="false">Show reviewed</button>
+              </div>
+            </div>
+            <div id="breached" class="stack">
+              <article class="card skeleton-card" aria-hidden="true"><span class="skel skel-badge"></span><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></article>
+              <article class="card skeleton-card" aria-hidden="true"><span class="skel skel-badge"></span><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></article>
+            </div>
+          </section>
+
+          <section class="view" id="view-third-party" data-title="Third-party" data-sub="Installed public store apps. Vendors with reported breaches appear first." hidden>
+            <div id="incidents" class="stack incidents">
+              <article class="card skeleton-card" aria-hidden="true"><span class="skel skel-badge"></span><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></article>
+            </div>
+            <div class="toolbar">
+              <div class="filters" id="third-party-filters">
+                <button type="button" data-priority="all" class="chip active">All</button>
+                <button type="button" data-priority="breached" class="chip">Breached</button>
+                <button type="button" data-priority="high" class="chip">High</button>
+                <button type="button" data-priority="medium" class="chip">Medium</button>
+                <button type="button" data-priority="low" class="chip">Shopify / low</button>
+                <select id="third-party-category" class="platform-region-select" aria-label="Filter by app type">
+                  <option value="all">All types</option>
+                </select>
+              </div>
+              <div class="filters toolbar-end">
+                <button type="button" class="chip" data-toggle-reviewed aria-pressed="false">Show reviewed</button>
+                <button type="button" id="open-third-party" title="Add or remove tracked third-party store apps">+ Add / manage</button>
+              </div>
+            </div>
+            <div id="third-party" class="table-wrap">
+              <div class="skel-table-wrap" aria-hidden="true">
+                <span class="skel skel-line"></span>
+                <span class="skel skel-line"></span>
+                <span class="skel skel-line"></span>
+                <span class="skel skel-line short"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-changelog" data-title="Changelog" data-sub="Security, breaking, and action-required Shopify developer posts." hidden>
+            <div id="changelog" class="feed">
+              <article class="feed-item skeleton-card" aria-hidden="true"><div class="skel-stack"><span class="skel skel-meta"></span></div><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></div></article>
+              <article class="feed-item skeleton-card" aria-hidden="true"><div class="skel-stack"><span class="skel skel-meta"></span></div><div class="skel-stack"><span class="skel skel-heading"></span><span class="skel skel-line"></span><span class="skel skel-line short"></span></div></article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="drawer" id="app-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawer-title">App details</h2>
+          <p class="meta" id="drawer-sub"></p>
+        </div>
+        <div class="drawer-head-actions">
+          <button type="button" id="drawer-refresh" class="icon-btn app-refresh-btn" title="Rescan this app only" aria-label="Rescan this app">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+          </button>
+          <button type="button" id="drawer-close" class="icon-btn" aria-label="Close app details">×</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+
+    <div class="modal-backdrop" id="repo-modal-backdrop" hidden></div>
+    <section class="modal" id="repo-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="repo-modal-title" hidden>
+      <div class="modal-head">
+        <div>
+          <h2 id="repo-modal-title">Select repositories</h2>
+          <p class="meta">Choose a root folder and pick only the repos you want shopify-guard to scan.</p>
+        </div>
+        <button type="button" id="repo-modal-close" class="icon-btn" aria-label="Close repository picker">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="repo-root-bar">
+          <input id="repo-root-input" type="text" placeholder="Path to repositories folder…" aria-label="Repositories root folder" />
+          <button type="button" id="repo-browse-btn" title="Open native folder picker">Browse…</button>
+          <button type="button" id="repo-load-btn">Load</button>
+        </div>
+        <div class="repo-controls">
+          <input id="repo-modal-search" type="search" placeholder="Filter folders…" aria-label="Filter repository folders" />
+          <div class="filters" id="repo-modal-filters">
+            <button type="button" data-repo-filter="all" class="chip active">All</button>
+            <button type="button" data-repo-filter="shopify" class="chip">Shopify</button>
+            <button type="button" data-repo-filter="selected" class="chip">Selected</button>
+          </div>
+        </div>
+        <div class="repo-bulk">
+          <button type="button" class="link-btn" id="repo-select-shopify">Select Shopify apps</button>
+          <button type="button" class="link-btn" id="repo-select-all">Select visible</button>
+          <button type="button" class="link-btn" id="repo-clear-all">Clear all</button>
+        </div>
+        <div class="repo-list" id="repo-modal-list"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="meta" id="repo-modal-count">0 repos selected</span>
+        <div class="modal-actions">
+          <button type="button" id="repo-cancel-btn">Cancel</button>
+          <button type="button" id="repo-save-btn" class="btn-primary">Save &amp; scan</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="platform-modal-backdrop" hidden></div>
+    <section class="modal" id="platform-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="platform-modal-title" hidden>
+      <div class="modal-head">
+        <div>
+          <h2 id="platform-modal-title">Platforms &amp; regions</h2>
+          <p class="meta">Choose Shopify hosting and infrastructure platforms to monitor live. Pick a region where the provider publishes per-region status.</p>
+        </div>
+        <button type="button" id="platform-modal-close" class="icon-btn" aria-label="Close platform picker">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="shopify-services-box">
+          <div class="shopify-services-head">
+            <strong>Shopify services</strong>
+            <span class="meta">Global only · from shopifystatus.com</span>
+          </div>
+          <div class="shopify-services-chips" id="shopify-components-list"></div>
+        </div>
+        <div class="repo-controls">
+          <input id="platform-modal-search" type="search" placeholder="Filter platforms…" aria-label="Filter platforms" />
+          <div class="filters" id="platform-modal-filters">
+            <button type="button" data-platform-filter="all" class="chip active">All</button>
+            <button type="button" data-platform-filter="selected" class="chip">Selected</button>
+          </div>
+        </div>
+        <div class="repo-list" id="platform-modal-list"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="meta" id="platform-modal-count">0 platforms selected</span>
+        <div class="modal-actions">
+          <button type="button" id="platform-cancel-btn">Cancel</button>
+          <button type="button" id="platform-save-btn" class="btn-primary">Save platforms</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="third-party-modal-backdrop" hidden></div>
+    <section class="modal" id="third-party-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="third-party-modal-title" hidden>
+      <div class="modal-head">
+        <div>
+          <h2 id="third-party-modal-title">Third-party store apps</h2>
+          <p class="meta">Pick from common Shopify apps or add a custom app. Risk is classified automatically from app surface, App Store status, and vendor breach news.</p>
+        </div>
+        <button type="button" id="third-party-modal-close" class="icon-btn" aria-label="Close third-party apps manager">×</button>
+      </div>
+      <div class="modal-body">
+        <form class="tp-add-bar" id="tp-add-form">
+          <input id="tp-add-name" type="text" placeholder="Add custom app name…" aria-label="Custom app name" required />
+          <input id="tp-add-vendor" type="text" placeholder="Vendor (optional)" aria-label="Vendor name" />
+          <button type="submit" class="btn-primary">+ Add</button>
+        </form>
+        <div class="repo-controls">
+          <input id="tp-modal-search" type="search" placeholder="Search apps or vendors…" aria-label="Filter third-party apps" />
+          <select id="tp-modal-category" class="platform-region-select" aria-label="Filter catalog by type">
+            <option value="all">All types</option>
+          </select>
+          <div class="filters" id="tp-modal-filters">
+            <button type="button" data-tp-filter="all" class="chip active">All</button>
+            <button type="button" data-tp-filter="selected" class="chip">Selected</button>
+            <button type="button" data-tp-filter="unselected" class="chip">Not selected</button>
+          </div>
+        </div>
+        <div class="repo-list" id="tp-modal-list"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="meta" id="tp-modal-count">0 apps selected</span>
+        <div class="modal-actions">
+          <button type="button" id="tp-cancel-btn">Cancel</button>
+          <button type="button" id="tp-save-btn" class="btn-primary">Save &amp; scan</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/app.js?v=96"></script>
+  </body>
+</html>

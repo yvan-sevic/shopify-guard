@@ -1,0 +1,147 @@
+{
+  "items": [
+    {
+      "id": "vite-cve-2026-140097",
+      "date": "2026-11-10",
+      "kind": "exploited",
+      "severity": "critical",
+      "tech": "Vite",
+      "packages": ["vite", "vite-plus"],
+      "cve": "CVE-2026-140097",
+      "ghsa": "GHSA-p4f5-76q4-ffq7",
+      "title": "Vite dev server exploited for remote code execution",
+      "summary": "A network-exposed Vite dev server can be taken over with a single request. Attackers used this from mid-November 2026, before the CVE was published, to steal .env files, Shopify and cloud keys, and AI coding-tool logins, then plant backdoors. CISA added it to the Known Exploited Vulnerabilities catalog on 11 Dec. Shopify Remix and React Router apps run Vite during shopify app dev.",
+      "status": "Exploited in the wild; CISA KEV",
+      "whyShopify": "Official Shopify app templates use Vite. Production remix-serve deploys are not the attack surface; local shopify app dev is.",
+      "match": "vite",
+      "actions": [
+        "Upgrade every Vite copy, including nested ones, to 6.4.6, 7.3.8, 8.1.7, 8.2.5, or 8.3.7 depending on the major line. Vite 4 and 5 have no patched release on those lines.",
+        "Keep the Vite dev server on localhost. Do not use --host or server.host unless the machine is isolated.",
+        "If a vulnerable Vite server was reachable after 15 Nov 2026, rotate Shopify, npm, cloud, and AI-tool credentials from a clean machine and check the host for unexpected processes."
+      ],
+      "sources": [
+        { "label": "Vite advisory GHSA-p4f5-76q4-ffq7", "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7" },
+        { "label": "NVD CVE-2026-140097", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097" },
+        { "label": "Lupovis exploitation report", "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve" }
+      ]
+    },
+    {
+      "id": "node-ipc-hijack-2026",
+      "date": "2026-05-14",
+      "kind": "malware",
+      "severity": "critical",
+      "tech": "node-ipc",
+      "packages": ["node-ipc"],
+      "cve": null,
+      "ghsa": "MAL-2026-3744",
+      "title": "node-ipc npm releases hijacked with a credential stealer",
+      "summary": "Three npm versions of node-ipc (9.1.6, 9.2.3, and 12.0.1) shipped a credential stealer that archives environment variables and developer or cloud credential files. Node backends and tooling that pulled those versions should be treated as compromised.",
+      "status": "Malicious packages published; later removed",
+      "whyShopify": "Node Shopify apps and CLIs can pull node-ipc transitively. A stolen .env or Shopify token is enough to reach store data.",
+      "match": "versions",
+      "affectedVersions": ["9.1.6", "9.2.3", "12.0.1"],
+      "actions": [
+        "Search lockfiles for node-ipc 9.1.6, 9.2.3, or 12.0.1. If any machine installed those versions, rotate credentials from a clean computer.",
+        "Pin a known-good node-ipc release and reinstall from a clean lockfile."
+      ],
+      "sources": [
+        { "label": "OSV MAL-2026-3744", "url": "https://osv.dev/vulnerability/MAL-2026-3744" },
+        { "label": "StepSecurity analysis", "url": "https://www.stepsecurity.io/blog/node-ipc-npm-supply-chain-attack" }
+      ]
+    },
+    {
+      "id": "create-shopnex-app-2026",
+      "date": "2026-12-17",
+      "kind": "malware",
+      "severity": "critical",
+      "tech": "create-shopnex-app",
+      "packages": ["create-shopnex-app"],
+      "cve": null,
+      "ghsa": "MAL-2026-22022",
+      "title": "Fake Shopify-style scaffolder stole npm tokens",
+      "summary": "create-shopnex-app 3.56.5, published 17 Dec 2026, presents itself as an e-commerce scaffolding command. Installing or running it sends the npm token from ~/.npmrc to a third party.",
+      "status": "Malicious package published",
+      "whyShopify": "The name targets people scaffolding commerce apps. A stolen npm token can publish packages under the developer account used for Shopify apps.",
+      "match": "versions",
+      "affectedVersions": ["3.56.5"],
+      "actions": [
+        "Do not run create-shopnex-app. Use Shopify CLI to scaffold apps.",
+        "If 3.56.5 was installed or run, revoke npm tokens in ~/.npmrc from a clean machine."
+      ],
+      "sources": [
+        { "label": "OSV MAL-2026-22022", "url": "https://osv.dev/vulnerability/MAL-2026-22022" }
+      ]
+    },
+    {
+      "id": "shopify-app-bridge-internal-2026",
+      "date": "2026-06-15",
+      "kind": "malware",
+      "severity": "critical",
+      "tech": "shopify-app-bridge-internal",
+      "packages": ["shopify-app-bridge-internal"],
+      "cve": null,
+      "ghsa": "GHSA-f435-6j4p-6q42",
+      "title": "Dependency-confusion malware impersonating Shopify App Bridge",
+      "summary": "The unscoped npm package shopify-app-bridge-internal 99.9.9 is malware. It imitates Shopify's official @shopify/app-bridge packages. Any machine that installed it should be treated as fully compromised.",
+      "status": "Malicious package; removed from npm",
+      "whyShopify": "Shopify apps depend on App Bridge. An unscoped lookalike can land through a confused dependency install.",
+      "match": "any",
+      "actions": [
+        "Use only scoped @shopify/app-bridge and @shopify/app-bridge-react packages.",
+        "If shopify-app-bridge-internal was installed, rotate secrets from a clean machine and rebuild the environment."
+      ],
+      "sources": [
+        { "label": "GitHub advisory GHSA-f435-6j4p-6q42", "url": "https://github.com/advisories/GHSA-f435-6j4p-6q42" },
+        { "label": "OSV MAL-2026-5452", "url": "https://osv.dev/vulnerability/MAL-2026-5452" }
+      ]
+    },
+    {
+      "id": "shopify-perf-kit-2026",
+      "date": "2026-01-06",
+      "kind": "malware",
+      "severity": "critical",
+      "tech": "shopify-perf-kit",
+      "packages": ["shopify-perf-kit"],
+      "cve": null,
+      "ghsa": "GHSA-jw6p-pj4v-q43j",
+      "title": "Malware in npm package shopify-perf-kit",
+      "summary": "shopify-perf-kit on npm contained malware. Versions 1.0.0, 8.2.31, and 8.2.32 were flagged. Any computer that installed or ran it should be considered fully compromised.",
+      "status": "Malicious package",
+      "whyShopify": "The package name targets Shopify performance tooling. It is not an official @shopify package.",
+      "match": "any",
+      "actions": [
+        "Remove shopify-perf-kit. Do not install unscoped packages that only look Shopify-related.",
+        "If it was installed, rotate secrets from a clean machine."
+      ],
+      "sources": [
+        { "label": "GitHub advisory GHSA-jw6p-pj4v-q43j", "url": "https://github.com/advisories/GHSA-jw6p-pj4v-q43j" },
+        { "label": "OSV MAL-2026-94", "url": "https://osv.dev/vulnerability/MAL-2026-94" }
+      ]
+    },
+    {
+      "id": "nodejs-json-parse-cve-2026-143945",
+      "date": "2026-12-17",
+      "kind": "reported-exploited",
+      "severity": "critical",
+      "tech": "Node.js",
+      "packages": [],
+      "cve": "CVE-2026-143945",
+      "ghsa": null,
+      "title": "Node.js 26 JSON.parse memory corruption",
+      "summary": "Node.js 26 before 26.15.1 can crash, and under specific conditions run code, when parsing malicious JSON. Node.js 22 and 24 are not affected. Exploitation was reported; CISA has not listed it as confirmed KEV.",
+      "status": "Reported exploited; Node 22/24 not affected",
+      "whyShopify": "Shopify Node apps parse webhook and API JSON on the server. Runtime version comes from the Dockerfile base image.",
+      "match": "node-major",
+      "affectedMajors": [26],
+      "patched": "26.15.1",
+      "actions": [
+        "If a Dockerfile or Heroku runtime uses Node 26, upgrade to 26.15.1 or later and restart every Node process.",
+        "Stay on a supported Node 22 or 24 line if you are not ready to run Node 26."
+      ],
+      "sources": [
+        { "label": "Node.js 26.15.1 advisory", "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" },
+        { "label": "Microsoft guidance", "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/" }
+      ]
+    }
+  ]
+}
